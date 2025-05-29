@@ -8,10 +8,24 @@ function Login({ setCurrentPage }) {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
   const handleLogin = async (e) => {
+    const temp = 3;
     e.preventDefault();
     if (!password) {
       setError("Please enter the password");
       return;
+    }
+    if (temp !== 3) {
+      navigate("/dashboard");
+      return;
+    }
+    try {
+      console.log("Login API Call");
+    } catch (error) {
+      if (error.response && error.response.data.message) {
+        setError(error.response.data.message);
+      } else {
+        setError("Something went wrong. Please try again.");
+      }
     }
   };
   return (
