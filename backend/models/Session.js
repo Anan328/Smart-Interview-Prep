@@ -1,6 +1,3 @@
-const {
-  deselectOptions,
-} = require("@testing-library/user-event/dist/cjs/utility/selectOptions.js");
 const mongoose = require("mongoose");
 
 const sessionSchema = new mongoose.Schema(
