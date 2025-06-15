@@ -1,16 +1,23 @@
 import React, { useState } from "react";
+
 import HERO_IMG from "../assets/hero-img.png";
-import { APP_FEATURES } from "../Utils/data";
+import { APP_FEATURES } from "../utils/data";
 import { useNavigate } from "react-router-dom";
 import { LuSparkles } from "react-icons/lu";
+import Modal from "../components/Modal";
 import Login from "./Auth/Login";
 import SignUp from "./Auth/SignUp";
-import Modal from "../components/Modal";
+import { useContext } from "react";
+import { UserContext } from "../context/userContext";
+import ProfileInfoCard from "../components/Cards/ProfileInfoCard";
 
-function LandingPage() {
+const LandingPage = () => {
+  const { user } = useContext(UserContext);
   const navigate = useNavigate();
+
   const [openAuthModal, setOpenAuthModal] = useState(false);
   const [currentPage, setCurrentPage] = useState("login");
+
   const handleCTA = () => {
     if (!user) {
       setOpenAuthModal(true);
@@ -18,23 +25,30 @@ function LandingPage() {
       navigate("/dashboard");
     }
   };
+
   return (
     <>
       <div className="w-full min-h-full bg-[#FFFCEF]">
         <div className="w-[500px] h-[500px] bg-amber-200/20 blur-[65px] absolute top-0 left-0" />
+
         <div className="container mx-auto px-4 pt-6 pb-[200px] relative z-10">
           {/* Header */}
           <header className="flex justify-between items-center mb-16">
             <div className="text-xl text-black font-bold">
-              Smart Interview Prep
+              Interview Prep AI
             </div>
-            <button
-              className="bg-linear-to-r from-[#FF9324] to-[#e99a4b] text-sm font-semibold text-white px-7 py-2.5 rounded-full hover:bg-black hover:text-white border border-white transition-colors cursor-pointer"
-              onClick={() => setOpenAuthModal(true)}
-            >
-              Login / Sign Up
-            </button>
+            {user ? (
+              <ProfileInfoCard />
+            ) : (
+              <button
+                className="bg-linear-to-r from-[#FF9324] to-[#e99a4b] text-sm font-semibold text-white px-7 py-2.5 rounded-full hover:bg-black hover:text-white border border-white transition-colors cursor-pointer"
+                onClick={() => setOpenAuthModal(true)}
+              >
+                Login / Sign Up
+              </button>
+            )}
           </header>
+
           {/* Hero Content */}
           <div className="flex flex-col md:flex-row items-center">
             <div className="w-full md:w-1/2 pr-4 mb-8 md:mb-0">
@@ -71,6 +85,7 @@ function LandingPage() {
           </div>
         </div>
       </div>
+
       <div className="w-full min-h-full relative z-10">
         <div>
           <section className="flex items-center justify-center -mt-36">
@@ -125,9 +140,10 @@ function LandingPage() {
         </div>
 
         <div className="text-sm bg-gray-50 text-secondary text-center p-5 mt-5">
-          Made with ❤️... ANAN
+          Made with ❤️... Happy Coding
         </div>
       </div>
+
       <Modal
         isOpen={openAuthModal}
         onClose={() => {
@@ -145,6 +161,6 @@ function LandingPage() {
       </Modal>
     </>
   );
-}
+};
 
 export default LandingPage;
