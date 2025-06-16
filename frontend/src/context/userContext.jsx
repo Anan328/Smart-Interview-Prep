@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect } from "react";
-import axiosInstance from "../utils/axiosInstance";
-import { API_PATHS } from "../utils/apiPaths";
+import axiosInstance from "../Utils temp/axiosInstance";
+import { API_PATHS } from "../Utils temp/apiPaths";
 
 export const UserContext = createContext();
 

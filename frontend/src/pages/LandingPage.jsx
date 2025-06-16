@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import HERO_IMG from "../assets/hero-img.png";
-import { APP_FEATURES } from "../utils/data";
+import { APP_FEATURES } from "../Utils temp/data";
 import { useNavigate } from "react-router-dom";
 import { LuSparkles } from "react-icons/lu";
 import Modal from "../components/Modal";
