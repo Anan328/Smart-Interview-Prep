@@ -1,4 +1,3 @@
-````markdown
 # 🧠 Smart Interview Prep
 
 AI-powered full-stack MERN app for personalized interview preparation.
@@ -126,4 +125,3 @@ smart-interview-prep/
 Built by [Anaan](https://github.com/anan328)
 Pull requests, ideas, and feedback are welcome!
 
----
