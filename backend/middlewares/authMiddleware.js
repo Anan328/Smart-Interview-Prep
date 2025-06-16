@@ -3,6 +3,9 @@ const User = require("../models/User");
 
 // Middleware to protect routes
 const protect = async (req, res, next) => {
+     if (req.method === "OPTIONS") {
+        return next();
+    }
     try {
         let token = req.headers.authorization;
 
